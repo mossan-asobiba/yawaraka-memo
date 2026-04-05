@@ -1,0 +1,373 @@
+/* Base & Theme */
+:root {
+  --bg-color: #fcfbfa; /* やさしいアイボリー系 */
+  --text-main: #5c5552;
+  --text-muted: #8d8582;
+  --primary: #92c4a3; /* やさしいグリーン */
+  --primary-hover: #7eb391;
+  --card-bg: #ffffff;
+  --border-color: #efede7;
+  --border-radius: 20px;
+  --border-radius-sm: 12px;
+  --shadow: 0 4px 15px rgba(100, 90, 80, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+/* SPA Pages */
+.page {
+  max-width: 500px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: opacity 0.3s ease;
+}
+
+.page.hidden {
+  display: none;
+}
+
+main {
+  padding: 0 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.tight-main {
+  padding-top: 20px;
+}
+
+/* Header */
+header {
+  padding: 30px 20px 20px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* Goal Section */
+.goal-section {
+  background-color: #f1f8f4;
+  padding: 16px 20px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.goal-section:active {
+  transform: scale(0.98);
+}
+
+.goal-header {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.goal-text {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+/* Today Section */
+.today-section {
+  text-align: center;
+  background: var(--card-bg);
+  padding: 24px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+}
+
+.today-status {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--text-main);
+}
+
+.quick-record-btn {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 32px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(146, 196, 163, 0.4);
+  font-family: inherit;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.quick-record-btn:active {
+  transform: scale(0.95);
+}
+
+/* Calendar Section */
+.calendar-section {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.calendar-header h2 {
+  font-size: 1.1rem;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.day-header {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.calendar-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.2s;
+}
+
+.calendar-cell.empty {
+  cursor: default;
+}
+
+.calendar-cell:not(.empty):hover {
+  background-color: var(--bg-color);
+}
+
+.calendar-cell.today {
+  border: 2px solid var(--primary);
+}
+
+.record-emoji {
+  font-size: 1.3rem;
+}
+
+.date-num {
+  font-weight: 500;
+}
+
+/* Stats Section */
+.stats-section {
+  text-align: center;
+}
+
+.monthly-stats {
+  display: inline-block;
+  background-color: var(--card-bg);
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: var(--shadow);
+}
+
+/* Goal Page */
+.goal-input-container {
+  background: var(--card-bg);
+  padding: 24px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+}
+
+.goal-prompt {
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+textarea {
+  width: 100%;
+  border: none;
+  background: var(--bg-color);
+  padding: 16px;
+  border-radius: var(--border-radius-sm);
+  font-family: inherit;
+  font-size: 1.1rem;
+  color: var(--text-main);
+  resize: none;
+}
+
+textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+/* Modals */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(92, 85, 82, 0.4);
+  backdrop-filter: blur(2px);
+  z-index: 100;
+  transition: opacity 0.3s;
+}
+
+.modal {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--card-bg);
+  width: 90%; max-width: 320px;
+  padding: 30px 20px;
+  border-radius: var(--border-radius);
+  z-index: 101;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.modal-overlay.hidden {
+  opacity: 0; pointer-events: none;
+}
+
+.modal.hidden {
+  opacity: 0; pointer-events: none;
+  transform: translate(-50%, -40%) scale(0.95);
+}
+
+.modal-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.modal-subtitle {
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.emoji-prompt {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.emoji-selector {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.emoji-btn {
+  background: none;
+  border: 2px solid transparent;
+  font-size: 1.8rem;
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.emoji-btn.selected {
+  border-color: var(--primary);
+  background-color: #f1f8f4;
+  transform: scale(1.15);
+}
+
+/* Actions */
+.actions, .modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: stretch;
+}
+
+.actions button, .modal-actions button {
+  flex: 1;
+  padding: 14px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+.primary-btn {
+  background-color: var(--primary);
+  color: white;
+}
+
+.primary-btn:active {
+  background-color: var(--primary-hover);
+}
+
+.secondary-btn {
+  background-color: var(--bg-color);
+  color: var(--text-muted);
+}
+
+/* Toast */
+#toast-container {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  background-color: var(--primary);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+  animation: toastFade 3s ease forwards;
+}
+
+@keyframes toastFade {
+  0% { opacity: 0; transform: translateY(20px); }
+  10% { opacity: 1; transform: translateY(0); }
+  90% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
